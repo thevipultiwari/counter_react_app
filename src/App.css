@@ -1,38 +1,200 @@
 .App {
+  min-height: 100vh;
+  background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.advanced-counter {
+  background: rgba(255, 255, 255, 0.95);
+  padding: 40px;
+  border-radius: 25px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(10px);
+  max-width: 500px;
+  width: 90%;
   text-align: center;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+.advanced-counter h1 {
+  margin-bottom: 30px;
+  color: #333;
+  font-size: 2.8em;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+.counter-display h2 {
+  font-size: 4em;
+  margin: 30px 0;
+  font-weight: bold;
+  padding: 20px;
+  border-radius: 15px;
+  transition: all 0.3s ease;
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+.positive {
+  color: #4CAF50;
+  background: #e8f5e8;
+}
+
+.negative {
+  color: #f44336;
+  background: #ffeaea;
+}
+
+.zero {
+  color: #666;
+  background: #f0f0f0;
+}
+
+.step-control {
+  margin: 20px 0;
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
+  gap: 10px;
+}
+
+.step-control label {
+  font-weight: bold;
+  color: #555;
+}
+
+.step-control input {
+  padding: 8px 12px;
+  border: 2px solid #ddd;
+  border-radius: 8px;
+  width: 80px;
+  text-align: center;
+  font-size: 16px;
+}
+
+.step-control input:focus {
+  outline: none;
+  border-color: #667eea;
+  box-shadow: 0 0 0 2px rgba(102, 126, 234, 0.2);
+}
+
+.main-buttons {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  margin: 30px 0;
+}
+
+.btn-primary {
+  padding: 15px 30px;
+  font-size: 1.5em;
+  border: none;
+  border-radius: 15px;
+  cursor: pointer;
+  background: linear-gradient(45deg, #667eea, #764ba2);
   color: white;
+  transition: all 0.3s ease;
+  min-width: 120px;
+  font-weight: bold;
 }
 
-.App-link {
-  color: #61dafb;
+.btn-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
+.btn-primary:active {
+  transform: translateY(-1px);
+}
+
+.action-buttons {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+  margin: 20px 0;
+}
+
+.btn-secondary {
+  padding: 10px 20px;
+  border: 2px solid #666;
+  border-radius: 10px;
+  background: transparent;
+  color: #666;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: bold;
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: #666;
+  color: white;
+  transform: translateY(-2px);
+}
+
+.btn-secondary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  border-color: #ccc;
+  color: #ccc;
+}
+
+.history {
+  margin-top: 30px;
+  padding: 15px;
+  background: #f8f9fa;
+  border-radius: 10px;
+  border-left: 4px solid #667eea;
+}
+
+.history p {
+  margin: 0;
+  color: #555;
+  font-family: monospace;
+  font-size: 14px;
+  word-break: break-all;
+}
+
+/* Responsive Design */
+@media (max-width: 600px) {
+  .advanced-counter {
+    padding: 20px;
+    margin: 10px;
   }
-  to {
-    transform: rotate(360deg);
+  
+  .advanced-counter h1 {
+    font-size: 2.2em;
   }
+  
+  .counter-display h2 {
+    font-size: 3em;
+  }
+  
+  .main-buttons {
+    flex-direction: column;
+    gap: 10px;
+  }
+  
+  .btn-primary {
+    font-size: 1.3em;
+    padding: 12px 25px;
+  }
+  
+  .action-buttons {
+    flex-direction: column;
+    gap: 10px;
+  }
+  
+  .step-control {
+    flex-direction: column;
+    gap: 8px;
+  }
+}
+
+/* Animation for number changes */
+@keyframes countChange {
+  0% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+
+.counter-display h2 {
+  animation: countChange 0.2s ease-out;
 }
